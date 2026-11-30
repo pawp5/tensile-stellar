@@ -1,0 +1,128 @@
+name: Verify contracts
+
+# Rebuilds the exact WASM that was deployed to testnet and registers the
+# GitHub source repository with Stellar Expert's contract validation service.
+#
+# The build is pinned to the same toolchain used for the deployment:
+#   rustc 1.92.0, Stellar CLI 30.0.1, wasm32v1-none
+# so the build hashes match the on-chain WASM byte-for-byte.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "verify-*"
+
+permissions:
+  id-token: write
+  contents: write
+  attestations: write
+
+env:
+  PASSPORT_HASH: 9a73e91c5909c3da7cb288bb246bfdb2d12f0828e7818ef839d312a1e9f2ec52
+  CREDIT_HASH: ce21cb69a312f2d74a3cb0aa39daacbe7a88662e021510910466c8d136145f39
+  MARKET_HASH: d4e6def105511042bc08844e04088e764796d85f2459b42b2e81eb86f4348dcf
+  PASSKEY_HASH: 749d72feca1232385510d93b8d517fff76e8ca16b03bd54425b8f3e7cc035855
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.92.0 + wasm32v1-none
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.92.0
+          targets: wasm32v1-none
+
+      - name: Install Stellar CLI 30.0.1
+        run: |
+          curl -fsSL \
+            https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz \
+            -o /tmp/stellar-cli.tar.gz
+          tar -xzf /tmp/stellar-cli.tar.gz -C /tmp
+          sudo install /tmp/stellar /usr/local/bin/stellar
+          stellar --version
+          rustc --version
+          cargo --version
+
+      - name: Build contracts
+        run: |
+          stellar contract build --out-dir artifacts
+          sha256sum artifacts/*.wasm
+
+      - name: Assert hashes match deployed WASM
+        run: |
+          check() {
+            local file="artifacts/$1.wasm" expected="$2"
+            local actual
+            actual=$(sha256sum "$file" | cut -d' ' -f1)
+            echo "$1: $actual"
+            if [ "$actual" != "$expected" ]; then
+              echo "ERROR: $1 hash mismatch; expected $expected"
+              exit 1
+            fi
+          }
+          check tensile_passport "$PASSPORT_HASH"
+          check tensile_credit "$CREDIT_HASH"
+          check tensile_market "$MARKET_HASH"
+          check tensile_passkey_wallet "$PASSKEY_HASH"
+
+      - name: Stage release assets
+        run: |
+          mkdir -p release
+          cp artifacts/tensile_passport.wasm release/tensile-passport_v0.1.0.wasm
+          cp artifacts/tensile_credit.wasm release/tensile-credit_v0.1.0.wasm
+          cp artifacts/tensile_market.wasm release/tensile-market_v0.1.0.wasm
+          cp artifacts/tensile_passkey_wallet.wasm release/tensile-passkey-wallet_v0.1.0.wasm
+          sha256sum release/*.wasm
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: "release/*.wasm"
+
+      - name: Create GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for pkg in passport credit market passkey-wallet; do
+            tag="verify-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${pkg}"
+            gh release create "$tag" "release/tensile-${pkg}_v0.1.0.wasm" \
+              --title "$tag" \
+              --notes "Reproducible Tensile testnet contract build (${GITHUB_SHA})"
+          done
+
+      - name: Register source with Stellar Expert
+        env:
+          REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
+          COMMIT_HASH: ${{ github.sha }}
+          JOB_ID: ${{ github.job }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          post() {
+            local pkg="$1" file="$2"
+            local hash
+            hash=$(sha256sum "$file" | cut -d' ' -f1)
+            jq -n \
+              --arg repository "$REPOSITORY" \
+              --arg commitHash "$COMMIT_HASH" \
+              --arg jobId "$JOB_ID" \
+              --arg runId "$RUN_ID" \
+              --arg contractHash "$hash" \
+              --arg packageName "$pkg" \
+              '{repository:$repository,commitHash:$commitHash,jobId:$jobId,runId:$runId,contractHash:$contractHash,packageName:$packageName}' \
+              > /tmp/payload.json
+            echo "== $pkg ($hash)"
+            curl -sS -X POST \
+              "https://api.stellar.expert/explorer/testnet/contract-validation/match" \
+              -H "Content-Type: application/json" \
+              --data @/tmp/payload.json \
+              --max-time 30
+            echo
+          }
+          post tensile-passport release/tensile-passport_v0.1.0.wasm
+          post tensile-credit release/tensile-credit_v0.1.0.wasm
+          post tensile-market release/tensile-market_v0.1.0.wasm
+          post tensile-passkey-wallet release/tensile-passkey-wallet_v0.1.0.wasm
