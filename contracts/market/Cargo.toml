@@ -1,0 +1,18 @@
+[package]
+name = "tensile-market"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+tensile-passport = { path = "../passport" }
+tensile-credit = { path = "../credit" }

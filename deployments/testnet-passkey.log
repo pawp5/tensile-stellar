@@ -1,0 +1,5 @@
+passkey public key: 04351c7b5617ea80491d…
+passkey wallet: CCS4SQ7VHS3CSBMOVXD33DPGZUYKSW5U2KV3LLGWFS6NSYENUZ7B5CVA
+✅ passkey-authorized request_mint: https://stellar.expert/explorer/testnet/tx/e388c5e810df4242cf2fa08501970550fbdb62570bf93f98da4054af713de8c4
+⛔ tampered passkey assertion rejected: HostError: Error(Auth, InvalidAction)
+PASSKEY_WALLET_LIVE=CCS4SQ7VHS3CSBMOVXD33DPGZUYKSW5U2KV3LLGWFS6NSYENUZ7B5CVA
