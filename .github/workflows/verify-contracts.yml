@@ -79,10 +79,28 @@ jobs:
           cp artifacts/tensile_passkey_wallet.wasm release/tensile-passkey-wallet_v0.1.0.wasm
           sha256sum release/*.wasm
 
-      - name: Attest build provenance
+      # SEP-55 verifiers inspect subject[0], so each contract gets its own
+      # single-subject attestation. A combined glob attestation would only
+      # verify the first wasm in the list.
+      - name: Attest passport
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: "release/*.wasm"
+          subject-path: release/tensile-passport_v0.1.0.wasm
+
+      - name: Attest credit
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release/tensile-credit_v0.1.0.wasm
+
+      - name: Attest market
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release/tensile-market_v0.1.0.wasm
+
+      - name: Attest passkey wallet
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release/tensile-passkey-wallet_v0.1.0.wasm
 
       - name: Create GitHub releases
         env:
