@@ -6,13 +6,15 @@ cd "$(dirname "$0")/.."
 NET=testnet
 WASM=${WASM_DIR:-target/wasm32v1-none/release}
 ASSET_CODE=${ASSET_CODE:-TUSDC}
+# SEP-55 source link embedded in the WASM. Override when deploying a fork.
+SOURCE_REPO=${SOURCE_REPO:-github:pawp5/tensile-stellar}
 
 say() { printf '\n== %s\n' "$*"; }
 inv() { stellar contract invoke --network $NET "$@"; }
 
 if [ -z "${WASM_DIR:-}" ]; then
   say "build"
-  stellar contract build >/dev/null
+  stellar contract build --meta source_repo="$SOURCE_REPO" >/dev/null
 else
   say "using prebuilt WASM from $WASM"
 fi

@@ -3,48 +3,48 @@
   ✅ mint requested: lot #1
   ⛔ blocked as expected: same mill certificate used twice (error #5)
   ⛔ blocked as expected: finalize before AI review (error #7)
-  ✅ AI agent: mill certificate checked https://stellar.expert/explorer/testnet/tx/312381201bb7beb84988b74a8639ad7b0504784962f654e5a3a7765c2a39b20a
-  ✅ inspector attests quality https://stellar.expert/explorer/testnet/tx/def2cace01de488034b490bd8a0711a51f8d01b697f213b0fd58152748f5a72c
-  ✅ warehouse confirms custody https://stellar.expert/explorer/testnet/tx/7a1e7527ddf3c92f71aaa5e218d6e35961b837b58b5126ab9d6d6e79244fff01
-  ✅ co-signed reserve report (operator + inspector), 100 t short:   ✅ https://stellar.expert/explorer/testnet/tx/47ffeee87ff01084400b9ea26e1831352224ba46b80735de62b29ebbfb17c001
+  ✅ AI agent: mill certificate checked https://stellar.expert/explorer/testnet/tx/ff262265b2cc3bc21c7c1225f44b013f8333736933de9f2811263b94f9e95237
+  ✅ inspector attests quality https://stellar.expert/explorer/testnet/tx/2ac37c0ecae271e555b6b393abbc0a33c6566779abea3992cd5e531ac63eca21
+  ✅ warehouse confirms custody https://stellar.expert/explorer/testnet/tx/fcf5d467cabb1acd7004254fc29ea1dc6c4b24e6157bf2e466cfcc11836949b6
+  ✅ co-signed reserve report (operator + inspector), 100 t short:   ✅ https://stellar.expert/explorer/testnet/tx/c3c914fa3beb3c89ed8c6abff35dea6117336b70782d4399dfd9cf227bc4e87c
   ⛔ blocked as expected: finalize without full reserve coverage (error #12)
-  ✅ co-signed reserve report covering the lot:   ✅ https://stellar.expert/explorer/testnet/tx/4bac57f8950f2447486f5c6f96ad2826483d088157b061c5e5aeb52a24472fe6
-  ✅ Material Passport minted https://stellar.expert/explorer/testnet/tx/05cc438cda34199a97d4d7d63265850856844eaa760163601487edb247abb8be
+  ✅ co-signed reserve report covering the lot:   ✅ https://stellar.expert/explorer/testnet/tx/9fbfd506f6b3fe2db7cb1f78134531808dc9c9bbeb7e54d5ed65b5ec412135e2
+  ✅ Material Passport minted https://stellar.expert/explorer/testnet/tx/9c3e1897cd4bf9410a8887e8c0aeded4d46ae0ab2847ee7063753f6701e8f796
 
 ### F-2 Lend and borrow
-  ✅ lender deposits 250,000 TUSDC into the vault https://stellar.expert/explorer/testnet/tx/6adf35534350dce2ee58b2a7163fef6f3e1a4dae3c72626caa7f4a8cecf73eaf
+  ✅ lender deposits 250,000 TUSDC into the vault https://stellar.expert/explorer/testnet/tx/e5129a4709a8d359b48138f6c95a15227945338975c8d9f78bb41a90f1235b1d
   lot value: 285000 TUSDC; max borrow: 185250 TUSDC
   ⛔ blocked as expected: borrow above 65% LTV (error #10)
-  ✅ borrow 180,000 TUSDC (lien placed on the lot) https://stellar.expert/explorer/testnet/tx/9d6a84fbcbd97ff8c6ff8dff2b2c3357bfcc355bb754cd9e52311c9a47387dfb
+  ✅ borrow 180,000 TUSDC (lien placed on the lot) https://stellar.expert/explorer/testnet/tx/e2a2faba63815ec484c324147555e2bac29c8487f78fa3755199000c41245518
   ⛔ blocked as expected: transfer a pledged lot (error #13)
   ⛔ blocked as expected: second loan on the same lot (error #4)
   ⛔ blocked as expected: redeem a pledged lot (error #13)
 
 ### F-3 Sell the pledged lot: payment + loan payoff + fee + title in one transaction
-  ✅ seller lists at 305,000 TUSDC https://stellar.expert/explorer/testnet/tx/3f9f13f6d738d571a2f8ad8896bdb33e946341e4a9da666946ef043a6591da36
-  ✅ buyer buys (atomic DvP) https://stellar.expert/explorer/testnet/tx/898bc2a67aa7177a8dfdd0a77b532678b82d3accadc1db0201445f89ef995b17
+  ✅ seller lists at 305,000 TUSDC https://stellar.expert/explorer/testnet/tx/97037821957428cfa9afd7706ea272458ca48ba459ec237c7fab80bb3b96cc1e
+  ✅ buyer buys (atomic DvP) https://stellar.expert/explorer/testnet/tx/77adb72a489762bb067ed12578d10b9e80fb60bfc7c3fd1aa4ad131f744ee485
   loan paid off: 180000 TUSDC; seller received: 124237 TUSDC; debt now: "0"
-  new owner: GBKBS7XJZZTAFDJZIAMTHFKW7XIBPFGR4KM5D3ZP4D6XY6LKXVY3R6KT | lien: None
-  trade index: {"last_per_tonne":"6100000000","notional":"3050000000000","trades":1,"ts":1795991405,"volume_kg":"500000"}
+  new owner: GAK2BB2D4H4K5O5SNILCKG2AI6IMO4KM6FQO4KOYO6BRABDHWHTZUYCA | lien: None
+  trade index: {"last_per_tonne":"6100000000","notional":"3050000000000","trades":1,"ts":1796053155,"volume_kg":"500000"}
 
 ### F-6 Reserve breach freezes the warehouse
-  ✅ co-signed report 50 t short:   ✅ https://stellar.expert/explorer/testnet/tx/1ca25eec8a4370b6b0c7703a17f656b47d6db303cfa44a5139d55c2325c7c5b6
+  ✅ co-signed report 50 t short:   ✅ https://stellar.expert/explorer/testnet/tx/5cf8b71649da977d0af5bb79b1802f14307b01c212900fdaae6ae69e634db5ee
   ⛔ blocked as expected: transfer at a frozen warehouse (error #10)
-  ✅ stock reconciled, co-signed full report:   ✅ https://stellar.expert/explorer/testnet/tx/69861d4adebecbab16e188c7ab714c2d2f15242768641f2048277b478b41aed6
-  ✅ admin unfreezes (only possible once covered) https://stellar.expert/explorer/testnet/tx/45a6b88b580735d9452dbb710be4b1ed022e680d99740face815293ab95d40ca
+  ✅ stock reconciled, co-signed full report:   ✅ https://stellar.expert/explorer/testnet/tx/d5495f3dbab0ae29f673454f5b3e5ead4ad64dac6bf273385cef3acf58c2e2d0
+  ✅ admin unfreezes (only possible once covered) https://stellar.expert/explorer/testnet/tx/9e3ca49090a7872bcff87d085eb43bb18d988553ee5bdf248af0e0bb67dd55ea
 
 ### F-7 Liquidation by a KYC'd backstop buyer
-  ✅ 10 t lot #2 minted https://stellar.expert/explorer/testnet/tx/3355442468ac2601251b65aa9364220a609f1a949a0ad73186243f803a2a9185
-  ✅ borrow 3,700 TUSDC against it https://stellar.expert/explorer/testnet/tx/2946370d626525fb29edbb1c2e9b3879471979e73eff29208e2f5da22b4fec7e
+  ✅ 10 t lot #2 minted https://stellar.expert/explorer/testnet/tx/a25d86b850516935675ae93a523a27e68eed09bfa1fcb22816d1d2542edad19a
+  ✅ borrow 3,700 TUSDC against it https://stellar.expert/explorer/testnet/tx/7d0a153b1f2216a87dbbb4f165c595a8bb7328df8185e4968ff8da423fe314b4
   ⛔ blocked as expected: liquidate a healthy loan (error #13)
-  ✅ price falls to 400 TUSDC/t https://stellar.expert/explorer/testnet/tx/10b659157b5948e61599dff7c98dcc411ca6fff0afa1ac1a08a8f48a968c3a59
-  ✅ backstop buyer pays the debt, takes the lot; lenders made whole https://stellar.expert/explorer/testnet/tx/c8fc29ae9a483514a5bf5f1f4a8a34e19ba76dd4f59248d9e05add6be878afa7
-  ✅ price restored to 600 TUSDC/t https://stellar.expert/explorer/testnet/tx/f7c435a489ae59bee431d913973e7417b6e0dae6e1a3ffa48ea1f9297b9eeb88
+  ✅ price falls to 400 TUSDC/t https://stellar.expert/explorer/testnet/tx/9c270292a33974a7fad60ac7ef13329aec53ab8ba01730cc18d9d5a2879fd65b
+  ✅ backstop buyer pays the debt, takes the lot; lenders made whole https://stellar.expert/explorer/testnet/tx/74536554d6f37f54dd1fb15398c35e014a6827462158b518fceb38aa90f0cf50
+  ✅ price restored to 600 TUSDC/t https://stellar.expert/explorer/testnet/tx/f3303ff1f66282e75f0610bbe9eba418502c05c16552bf787511ec19c8f1db67
 
 ### F-5 Redemption: no burn, no release
-  ✅ buyer requests delivery https://stellar.expert/explorer/testnet/tx/b076e5192900c8de2cfc961da7c839739d7cf8f41a9747b7013e30e7dee2c016
+  ✅ buyer requests delivery https://stellar.expert/explorer/testnet/tx/0dd89bc87d1c713015b137e9fe7c5499ffe73fd355dce17613ce86d980cc3112
   ⛔ blocked as expected: transfer while redeeming (error #6)
-  ✅ warehouse confirms release: lot burned https://stellar.expert/explorer/testnet/tx/747ddfeb40c61a673cc65ad8d4c7b41802cd31e5f9399696eb4ccebf0311ed3f
+  ✅ warehouse confirms release: lot burned https://stellar.expert/explorer/testnet/tx/0ba29998bfab9cb26cec39a430ec0bafff946a0615ec6ec6ab1afc0c5b0fac0d
 
 ### Vault after all flows
   total assets: 250000 TUSDC = cash 250000 + debt 0  (nothing stranded)

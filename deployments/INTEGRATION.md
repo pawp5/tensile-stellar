@@ -21,11 +21,11 @@ These are also in `deployments/testnet.env`.
 
 | Contract | ID |
 | --- | --- |
-| Passport | `CDCFDBNXW3WS2UJUJB5CG3TCTARBY34R7OZSASCPVIAMIFMAWWMPKL7V` |
-| Credit (vault + loans) | `CA2PGM4ZLYWR7RQD6DMTTAHU2UO33NQHKLWLULXYEAUUODO4NVBIWJT6` |
-| Market | `CD2JGGB3K6IPCI4AJOAVWYZPM7BLSUTC4FBK22IGQVRUO6JM3FSYM63D` |
+| Passport | `CDOSCMD52KDTLK47ZBONKNI6TG4QB62PIJSTAH2ESFGEFQP224HBMNTC` |
+| Credit (vault + loans) | `CC5FR5QORBNN5UCI5N7UIXIRDXHOJQLMS4AGWFBNFMU47FPADI5N2VHU` |
+| Market | `CDGDMM56CG4Y6XIZTCX6KYFIMQBUBPSSEFQFDO6QBKCFINWCAJBLTDHH` |
 | TUSDC Stellar Asset Contract | `CDUFJ4IHF7PUKGNNE4ZA4NGXJ6XZQFTNOM5GIVUH2ITBBTDM5VFBQTE2` |
-| Demo passkey wallet | `CCS4SQ7VHS3CSBMOVXD33DPGZUYKSW5U2KV3LLGWFS6NSYENUZ7B5CVA` |
+| Demo passkey wallet | `CAZKEZWQAAVFOX6NUJS5HM7MJX44WVOVSU6GCYO5JSV3K3BRLEGOH3I6` |
 
 ## Test stablecoin
 
@@ -199,7 +199,7 @@ Flow:
 5. To authorize a call, simulate it, take each auth entry's payload, call `navigator.credentials.get({ challenge: payload })`, convert the DER signature to 64-byte `r || s` with low S, and attach `{ authenticator_data, client_data_json, signature }` as the auth entry signature.
 6. A relayer can pay the XLM fee and submit the transaction; the passkey wallet does not need XLM.
 
-`scripts/passkey_demo.mjs` is the reference implementation. Its demo wallet is `CCS4SQ7VHS3CSBMOVXD33DPGZUYKSW5U2KV3LLGWFS6NSYENUZ7B5CVA`.
+`scripts/passkey_demo.mjs` is the reference implementation. Its demo wallet is `CAZKEZWQAAVFOX6NUJS5HM7MJX44WVOVSU6GCYO5JSV3K3BRLEGOH3I6`.
 
 ### Multi-party authorization
 
@@ -314,4 +314,5 @@ Use Soroban RPC `getEvents` and filter by the three contract IDs.
 - Secret keys or identity TOML files.
 - `~/.git-credentials`, `.env` files containing secrets.
 - Admin or relayer private keys in frontend code.
-- The checked-in `deployments/testnet-demo.log` is from the previous deployment; it contains no secrets, but its IDs are stale.
+- The checked-in `deployments/testnet-demo.log` is from this deployment and contains no secrets.
+- On-chain source verification and build attestations: [`deployments/VERIFICATION.md`](VERIFICATION.md).
