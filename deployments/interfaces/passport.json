@@ -1,0 +1,920 @@
+[
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Lot",
+      "fields": [
+        {
+          "doc": "",
+          "name": "ai_ok",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "approved",
+          "type": {
+            "option": {
+              "value_type": "address"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "cert_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "custody",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "inspected",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "kg",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "lien",
+          "type": {
+            "option": {
+              "value_type": "address"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "material",
+          "type": "symbol"
+        },
+        {
+          "doc": "",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "state",
+          "type": {
+            "udt": {
+              "name": "LotState"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32"
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "lot",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "udt": {
+            "name": "Lot"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_error_enum_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Error",
+      "cases": [
+        {
+          "doc": "",
+          "name": "AlreadySet",
+          "value": 1
+        },
+        {
+          "doc": "",
+          "name": "NotKyc",
+          "value": 2
+        },
+        {
+          "doc": "",
+          "name": "UnknownWarehouse",
+          "value": 3
+        },
+        {
+          "doc": "",
+          "name": "UnknownLot",
+          "value": 4
+        },
+        {
+          "doc": "",
+          "name": "DuplicateCertificate",
+          "value": 5
+        },
+        {
+          "doc": "",
+          "name": "BadState",
+          "value": 6
+        },
+        {
+          "doc": "",
+          "name": "MissingAiReview",
+          "value": 7
+        },
+        {
+          "doc": "",
+          "name": "MissingInspection",
+          "value": 8
+        },
+        {
+          "doc": "",
+          "name": "MissingCustody",
+          "value": 9
+        },
+        {
+          "doc": "",
+          "name": "WarehouseFrozen",
+          "value": 10
+        },
+        {
+          "doc": "",
+          "name": "ReserveStale",
+          "value": 11
+        },
+        {
+          "doc": "",
+          "name": "ReserveInsufficient",
+          "value": 12
+        },
+        {
+          "doc": "",
+          "name": "Locked",
+          "value": 13
+        },
+        {
+          "doc": "",
+          "name": "NotOwner",
+          "value": 14
+        },
+        {
+          "doc": "",
+          "name": "NotLienHolder",
+          "value": 15
+        },
+        {
+          "doc": "",
+          "name": "NotApproved",
+          "value": 16
+        },
+        {
+          "doc": "",
+          "name": "InvalidAmount",
+          "value": 17
+        },
+        {
+          "doc": "",
+          "name": "NotCovered",
+          "value": 18
+        },
+        {
+          "doc": "",
+          "name": "NotCreditContract",
+          "value": 19
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Place a lien. Requires the owner's authorization (given when they open the loan) and can\\nonly be called by the configured credit contract.",
+      "name": "lock",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Permissionless guard: freezes the warehouse if its reserve is short or stale.",
+      "name": "poke",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32"
+        }
+      ],
+      "outputs": [
+        "bool"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "is_kyc",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        "bool"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "unlock",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "udt_enum_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LotState",
+      "cases": [
+        {
+          "doc": "",
+          "name": "Requested",
+          "value": 0
+        },
+        {
+          "doc": "",
+          "name": "Active",
+          "value": 1
+        },
+        {
+          "doc": "",
+          "name": "Redeeming",
+          "value": 2
+        },
+        {
+          "doc": "",
+          "name": "Burned",
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Single-lot approval (used by the marketplace). Cleared on every transfer.",
+      "name": "approve",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "spender",
+          "type": {
+            "option": {
+              "value_type": "address"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "KYC allow-list. Protocol contracts (credit, market) are listed here too.",
+      "name": "set_kyc",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "ok",
+          "type": "bool"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Warehouse",
+      "fields": [
+        {
+          "doc": "",
+          "name": "frozen",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "inspector",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "max_staleness",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "outstanding_kg",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "reserve_kg",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "reserve_ts",
+          "type": "u64"
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Mint: every check must hold, and the warehouse's latest reserve report must already cover\\nall live kilograms PLUS this lot.",
+      "name": "finalize",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "transfer",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Admin unfreeze: only once the latest report is fresh and covers every live kilogram.",
+      "name": "unfreeze",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LotBurned",
+      "prefix_topics": [
+        "lot",
+        "burned"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "kg",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LotMinted",
+      "prefix_topics": [
+        "lot",
+        "minted"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "owner",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "kg",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "The AI agent's mill-certificate verdict (extraction + grade check happens off-chain).",
+      "name": "ai_review",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "ok",
+          "type": "bool"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "warehouse",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32"
+        }
+      ],
+      "outputs": [
+        {
+          "udt": {
+            "name": "Warehouse"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Wire the lending contract once. Only it can place and lift liens.",
+      "name": "set_credit",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "credit",
+          "type": "address"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LienChanged",
+      "prefix_topics": [
+        "lot",
+        "lien"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "holder",
+          "type": {
+            "option": {
+              "value_type": "address"
+            }
+          },
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LotRequested",
+      "prefix_topics": [
+        "lot",
+        "requested"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "owner",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "kg",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "request_mint",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "material",
+          "type": "symbol"
+        },
+        {
+          "doc": "",
+          "name": "kg",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "cert_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        }
+      ],
+      "outputs": [
+        "u64"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "__constructor",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "admin",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "ai_agent",
+          "type": "address"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "add_warehouse",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "inspector",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "max_staleness",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        "u32"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Liquidation: the lien holder hands the lot to a (KYC'd) buyer and lifts the lien.\\nAllowed while frozen? No \\xe2\\x80\\x94 a frozen warehouse blocks every movement, liquidation included.",
+      "name": "lien_transfer",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "transfer_from",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "spender",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LotTransferred",
+      "prefix_topics": [
+        "lot",
+        "transfer"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "from",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "attest_custody",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Co-signed reserve report: the warehouse operator AND the inspector must both authorize\\nthe same transaction. A short report freezes the warehouse immediately.",
+      "name": "submit_reserve",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "reserve_kg",
+          "type": "i128"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ReserveReported",
+      "prefix_topics": [
+        "reserve",
+        "report"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "reserve_kg",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "outstanding_kg",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "The operator confirms the goods left the gate. This is the burn.",
+      "name": "confirm_release",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "WarehouseFrozenEv",
+      "prefix_topics": [
+        "warehouse",
+        "frozen"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "warehouse",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "frozen",
+          "type": "bool",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "attest_inspection",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "ok",
+          "type": "bool"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "\"No burn, no release\": the lot becomes non-transferable until the warehouse confirms release.",
+      "name": "request_redemption",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  }
+]

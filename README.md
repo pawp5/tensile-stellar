@@ -133,6 +133,8 @@ node scripts/passkey_demo.mjs     # deploy a passkey wallet and authorize a call
   signature. `scripts/passkey_demo.mjs` does exactly this with a software key.
 - **Fees:** users need no XLM if a relayer submits the transaction (the demo uses the admin account
   as the fee payer).
+- **Handoff:** network config, contract IDs, ABI JSON (`deployments/interfaces/`), roles, events and
+  passkey/relayer details are in [`deployments/INTEGRATION.md`](deployments/INTEGRATION.md).
 
 ## Status: read this before using
 

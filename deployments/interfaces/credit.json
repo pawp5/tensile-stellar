@@ -1,0 +1,747 @@
+[
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "loan",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "udt": {
+            "name": "Loan"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Loan",
+      "fields": [
+        {
+          "doc": "",
+          "name": "borrower",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "scaled_debt",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "price",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "material",
+          "type": "symbol"
+        }
+      ],
+      "outputs": [
+        {
+          "udt": {
+            "name": "Price"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Anyone may repay any loan (the marketplace uses this to pay off a lot during a sale).\\nExactly `amount` is pulled from the payer (so the signed authorization never depends on\\ninterest accrued between simulation and execution); anything above the debt is refunded in\\nthe same call. When the debt hits zero the lien is lifted. Returns the amount applied.",
+      "name": "repay",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "payer",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "udt_error_enum_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Error",
+      "cases": [
+        {
+          "doc": "",
+          "name": "InvalidAmount",
+          "value": 1
+        },
+        {
+          "doc": "",
+          "name": "NotOwner",
+          "value": 2
+        },
+        {
+          "doc": "",
+          "name": "LotNotActive",
+          "value": 3
+        },
+        {
+          "doc": "",
+          "name": "LoanExists",
+          "value": 4
+        },
+        {
+          "doc": "",
+          "name": "NoLoan",
+          "value": 5
+        },
+        {
+          "doc": "",
+          "name": "NoPrice",
+          "value": 6
+        },
+        {
+          "doc": "",
+          "name": "PriceStale",
+          "value": 7
+        },
+        {
+          "doc": "",
+          "name": "PriceMoveTooLarge",
+          "value": 8
+        },
+        {
+          "doc": "",
+          "name": "PriceTooSoon",
+          "value": 9
+        },
+        {
+          "doc": "",
+          "name": "ExceedsLtv",
+          "value": 10
+        },
+        {
+          "doc": "",
+          "name": "InsufficientCash",
+          "value": 11
+        },
+        {
+          "doc": "",
+          "name": "InsufficientShares",
+          "value": 12
+        },
+        {
+          "doc": "",
+          "name": "Healthy",
+          "value": 13
+        },
+        {
+          "doc": "",
+          "name": "InvalidConfig",
+          "value": 14
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Price",
+      "fields": [
+        {
+          "doc": "",
+          "name": "per_tonne",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "ts",
+          "type": "u64"
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "config",
+      "inputs": [],
+      "outputs": [
+        {
+          "udt": {
+            "name": "Config"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Config",
+      "fields": [
+        {
+          "doc": "",
+          "name": "apr_bps",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "haircut_bps",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "liq_bps",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "ltv_bps",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "max_price_age",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "max_price_move_bps",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "min_price_interval",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "orig_fee_bps",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "debt_of",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "deposit",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lender",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "assets",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Redeem shares for stablecoin. Capped by idle cash: money that is out on loan comes back as\\nborrowers repay.",
+      "name": "withdraw",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lender",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "shares",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Liquidation as a backstop purchase: when debt exceeds `liq_bps` of the lot's value, a KYC'd\\nbuyer pays the full debt and receives the lot. Lenders are made whole in the same call.\\nThe liquidator sends `max_repay` (fixed, so its signature stays valid while interest\\naccrues); the excess over the debt is refunded.",
+      "name": "liquidate",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "liquidator",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "max_repay",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Value used for borrowing: kg \\xc3\\x97 price/tonne \\xc3\\x97 (1 \\xe2\\x88\\x92 haircut).",
+      "name": "lot_value",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "open_loan",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "borrower",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Bounded update by the price agent: at most `max_price_move_bps` per update and at most one\\nupdate per `min_price_interval`. The first price for a material must come from the admin.",
+      "name": "set_price",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "material",
+          "type": "symbol"
+        },
+        {
+          "doc": "",
+          "name": "per_tonne",
+          "type": "i128"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "shares_of",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lender",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "PriceSet",
+      "prefix_topics": [
+        "price",
+        "set"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "material",
+          "type": "symbol",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "per_tonne",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "max_borrow",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "lot_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "set_config",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "config",
+          "type": {
+            "udt": {
+              "name": "Config"
+            }
+          }
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "total_debt",
+      "inputs": [],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Deposited",
+      "prefix_topics": [
+        "vault",
+        "deposit"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lender",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "assets",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "shares",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Withdrawn",
+      "prefix_topics": [
+        "vault",
+        "withdraw"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lender",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "assets",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "shares",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Admin override (initial listing of a material, or an emergency correction).",
+      "name": "force_price",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "material",
+          "type": "symbol"
+        },
+        {
+          "doc": "",
+          "name": "per_tonne",
+          "type": "i128"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LoanOpened",
+      "prefix_topics": [
+        "loan",
+        "opened"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "borrower",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "fee",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LoanRepaid",
+      "prefix_topics": [
+        "loan",
+        "repaid"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "payer",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "remaining",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "total_assets",
+      "inputs": [],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "total_shares",
+      "inputs": [],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "__constructor",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "admin",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "passport",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "treasury",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "price_updater",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "config",
+          "type": {
+            "udt": {
+              "name": "Config"
+            }
+          }
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "preview_redeem",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "shares",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        "i128"
+      ]
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "LoanLiquidated",
+      "prefix_topics": [
+        "loan",
+        "liquidated"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "lot",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "liquidator",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "debt_paid",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  }
+]
