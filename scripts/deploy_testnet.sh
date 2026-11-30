@@ -4,14 +4,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 NET=testnet
-WASM=target/wasm32v1-none/release
+WASM=${WASM_DIR:-target/wasm32v1-none/release}
 ASSET_CODE=${ASSET_CODE:-TUSDC}
 
 say() { printf '\n== %s\n' "$*"; }
 inv() { stellar contract invoke --network $NET "$@"; }
 
-say "build"
-stellar contract build >/dev/null
+if [ -z "${WASM_DIR:-}" ]; then
+  say "build"
+  stellar contract build >/dev/null
+else
+  say "using prebuilt WASM from $WASM"
+fi
 
 say "identities (funded by friendbot)"
 for k in tensile-admin tensile-operator tensile-inspector tensile-owner tensile-lender tensile-buyer tensile-liquidator tensile-treasury; do

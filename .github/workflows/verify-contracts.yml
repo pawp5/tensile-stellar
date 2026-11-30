@@ -19,10 +19,10 @@ permissions:
   attestations: write
 
 env:
-  PASSPORT_HASH: 9a73e91c5909c3da7cb288bb246bfdb2d12f0828e7818ef839d312a1e9f2ec52
-  CREDIT_HASH: ce21cb69a312f2d74a3cb0aa39daacbe7a88662e021510910466c8d136145f39
-  MARKET_HASH: d4e6def105511042bc08844e04088e764796d85f2459b42b2e81eb86f4348dcf
-  PASSKEY_HASH: 749d72feca1232385510d93b8d517fff76e8ca16b03bd54425b8f3e7cc035855
+  PASSPORT_HASH: eec8c7e305f70209ec89de5dfe049288d9f3f8004127022c7eae78127100d458
+  CREDIT_HASH: f1c3a3fcd54e2269e2fa89a489b7d015a49dff1afc31aa83dda07eccc769bad2
+  MARKET_HASH: 7458363fda0d67231b7988c4622a8f7c4672bde05be66fa6d7f44253b10f20d2
+  PASSKEY_HASH: 02f82474990640630c5612de10d80f988d4fa0c9399a6542f48f746d9a6acc54
 
 jobs:
   verify:
@@ -49,7 +49,8 @@ jobs:
 
       - name: Build contracts
         run: |
-          stellar contract build --out-dir artifacts
+          stellar contract build --out-dir artifacts \
+            --meta source_repo=github:pawp5/tensile-stellar
           sha256sum artifacts/*.wasm
 
       - name: Assert hashes match deployed WASM
@@ -102,7 +103,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           post() {
-            local pkg="$1" file="$2"
+            local pkg="$1" file="$2" relpath="$3"
             local hash
             hash=$(sha256sum "$file" | cut -d' ' -f1)
             jq -n \
@@ -112,7 +113,8 @@ jobs:
               --arg runId "$RUN_ID" \
               --arg contractHash "$hash" \
               --arg packageName "$pkg" \
-              '{repository:$repository,commitHash:$commitHash,jobId:$jobId,runId:$runId,contractHash:$contractHash,packageName:$packageName}' \
+              --arg relativePath "$relpath" \
+              '{repository:$repository,commitHash:$commitHash,jobId:$jobId,runId:$runId,contractHash:$contractHash,packageName:$packageName,relativePath:$relativePath}' \
               > /tmp/payload.json
             echo "== $pkg ($hash)"
             curl -sS -X POST \
@@ -122,7 +124,7 @@ jobs:
               --max-time 30
             echo
           }
-          post tensile-passport release/tensile-passport_v0.1.0.wasm
-          post tensile-credit release/tensile-credit_v0.1.0.wasm
-          post tensile-market release/tensile-market_v0.1.0.wasm
-          post tensile-passkey-wallet release/tensile-passkey-wallet_v0.1.0.wasm
+          post tensile-passport release/tensile-passport_v0.1.0.wasm contracts/passport
+          post tensile-credit release/tensile-credit_v0.1.0.wasm contracts/credit
+          post tensile-market release/tensile-market_v0.1.0.wasm contracts/market
+          post tensile-passkey-wallet release/tensile-passkey-wallet_v0.1.0.wasm contracts/passkey-wallet

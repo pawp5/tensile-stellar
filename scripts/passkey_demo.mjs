@@ -8,12 +8,16 @@
 // here node:crypto stands in for the authenticator so the flow can run headless.
 import { execSync } from "node:child_process";
 import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
 import {
   Keypair, Networks, TransactionBuilder, Contract, rpc, nativeToScVal, Address, authorizeEntry,
 } from "@stellar/stellar-sdk";
 
 const RPC = "https://soroban-testnet.stellar.org";
 const PASS = Networks.TESTNET;
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+const walletWasm = process.env.PASSKEY_WALLET_WASM
+  || `${repoRoot}deployments/verified-wasm/tensile_passkey_wallet.wasm`;
 const env = Object.fromEntries(
   execSync("cat ../deployments/testnet.env").toString().trim().split("\n").map((l) => l.split("=")),
 );
@@ -28,7 +32,7 @@ const pub = Buffer.concat([Buffer.from([4]), Buffer.from(jwk.x, "base64url"), Bu
 console.log("passkey public key:", pub.toString("hex").slice(0, 20) + "…");
 
 // 2. Deploy the wallet and KYC it.
-const wallet = sh(`cd .. && stellar contract deploy --wasm target/wasm32v1-none/release/tensile_passkey_wallet.wasm --source tensile-admin --network testnet -- --public_key ${pub.toString("hex")}`);
+const wallet = sh(`cd .. && stellar contract deploy --wasm ${walletWasm} --source tensile-admin --network testnet -- --public_key ${pub.toString("hex")}`);
 console.log("passkey wallet:", wallet);
 sh(`stellar contract invoke --network testnet --id ${env.PASSPORT} --source tensile-admin -- set_kyc --account ${wallet} --ok true`);
 
